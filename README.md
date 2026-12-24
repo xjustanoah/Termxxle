@@ -45,7 +45,7 @@ Die [Release-Seite](https://github.com/xjustanoah/Termxxle/releases/latest) enth
 
 ### Windows-Installer selbst bauen
 
-Mit den unten beschriebenen Quellcode-Voraussetzungen:
+Für die Entwicklung und den Windows-Build brauchst du npm und eine von `node-gyp` unterstützte Node.js-Version. Geeignet sind 22.x ab 22.22.2, 24.x ab 24.15.0 sowie alle Versionen ab 26.0.0.
 
 ```powershell
 npm ci
@@ -56,13 +56,15 @@ Der Installer wird unter `release/Termxxle-<Version>-Setup.exe` erzeugt.
 
 ## Webserver starten
 
-Für Entwicklung und selbst betriebene Webserver benötigst du **Node.js 22.12 oder neuer** sowie npm.
+Für den Webserver mit dem mitgelieferten Frontend reichen **Node.js 22.12 oder neuer** und npm. Für die Entwicklung gelten die [Voraussetzungen des Windows-Builds](#windows-installer-selbst-bauen).
 
 ```sh
 git clone https://github.com/xjustanoah/Termxxle.git termxxle
 cd termxxle
 npm ci
 ```
+
+Wenn du nur den Webserver betreibst, kannst du mit `npm ci --omit=dev` die Build-Werkzeuge weglassen.
 
 Für die **erste Registrierung** muss `TERMXXLE_ADMIN_BOOTSTRAP_TOKEN` mit einem zufälligen Startcode aus mindestens 32 Zeichen gesetzt sein. Dieser Code wird beim Anlegen des ersten Admin-Kontos abgefragt. Beispiel für PowerShell:
 
